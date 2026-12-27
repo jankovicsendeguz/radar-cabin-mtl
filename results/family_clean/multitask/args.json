@@ -1,0 +1,19 @@
+{
+  "mode": "multitask",
+  "npz_dir": "~/Downloads/adc_dataset/processed_v3_3_static3d",
+  "csv": "~/Downloads/ADC_family_clean_control/reference/labels_windows.csv",
+  "folds_json": "~/Downloads/ADC_family_clean_control/reference/folds_family_clean.json",
+  "family_map": "~/Downloads/ADC_family_clean_control/reference/families_used.csv",
+  "out": "~/Downloads/ADC_family_clean_control/runs/family_clean/multitask",
+  "seed": 42,
+  "epochs": 80,
+  "patience": 15,
+  "batch_size": 24,
+  "lr": 0.0002,
+  "dropout": 0.2,
+  "device": "auto",
+  "no_amp": false,
+  "threads": 4,
+  "check_only": false,
+  "skip_profile": true
+}

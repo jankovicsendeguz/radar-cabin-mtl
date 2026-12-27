@@ -1,0 +1,45 @@
+{
+  "task": "human presence at D FP RL RC RR",
+  "inputs": {
+    "dynamic": [
+      "B",
+      2,
+      150,
+      24,
+      16
+    ],
+    "respiration": [
+      "B",
+      2,
+      24,
+      8,
+      16
+    ],
+    "frame_mask": [
+      "B",
+      150
+    ]
+  },
+  "dynamic_channels": [
+    "absolute spatial dB",
+    "spatial dB - liveness dB: directional power fraction"
+  ],
+  "architecture": "frame 2D CNN 2->8->16, full-grid channelwise seat readout, shared dilated temporal CNN 16->24->24->24, masked temporal mean/std; respiration 3D CNN 2->8->12, full-grid channelwise seat readout; shared 60->32->1 living head",
+  "geometry": "none assumed; no zone masks, centroids, metric angle/range or external calibration",
+  "outputs": 5,
+  "inter_seat_attention": false,
+  "static_input": false,
+  "pretraining": false,
+  "defaults": {
+    "seed": 42,
+    "epochs": 80,
+    "patience": 15,
+    "batch_size": 24,
+    "lr": 0.0002,
+    "weight_decay": 0.001,
+    "dropout": 0.2,
+    "threshold": 0.5,
+    "frames": 150
+  },
+  "selection": "validation recording living macro AUC, BCE tie-break; test after all five folds trained"
+}

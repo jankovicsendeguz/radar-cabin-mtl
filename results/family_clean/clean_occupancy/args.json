@@ -1,0 +1,20 @@
+{
+  "csv": "~/Downloads/ADC_family_clean_control/reference/labels_windows.csv",
+  "npz_dir": "~/Downloads/adc_dataset/processed_v3_3_static3d",
+  "folds_json": "~/Downloads/ADC_family_clean_control/reference/folds_family_clean.json",
+  "output_dir": "~/Downloads/ADC_family_clean_control/runs/family_clean/clean_occupancy",
+  "frames": 150,
+  "seed": 42,
+  "epochs": 80,
+  "patience": 15,
+  "batch_size": 24,
+  "spatial_lr": 0.0002,
+  "new_lr": 0.0002,
+  "attention_lr": 0.0002,
+  "dropout": 0.2,
+  "device": "auto",
+  "no_amp": false,
+  "baseline_predictions": "~/Downloads/ADC_family_clean_control/reference/NO_CROSS_PROTOCOL_BASELINE.csv",
+  "family_map": "~/Downloads/ADC_family_clean_control/reference/families_used.csv",
+  "skip_profile": true
+}

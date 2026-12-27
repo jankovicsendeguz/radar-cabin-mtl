@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/
+
+# adat, tanított súlyok és helyi futások
+data/processed_v3_3_static3d/
+*.npz
+*.npy
+*.pt
+runs/
+family_clean/split_audit/
