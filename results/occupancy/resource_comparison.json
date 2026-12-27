@@ -1,0 +1,180 @@
+{
+  "environment": {
+    "torch": "2.14.0+cu130",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "NVIDIA RTX A4000",
+    "cpu_threads": 8,
+    "amp": true,
+    "cuda_version": "13.0",
+    "cudnn_version": 92400
+  },
+  "protocol": {
+    "batch": 1,
+    "frames": 150,
+    "warmup": 10,
+    "repeats_per_pass": 100,
+    "order": [
+      "original",
+      "clean",
+      "clean",
+      "original"
+    ],
+    "same_input_sha256": "6463fbc38cb6ab7136a3ab1360c2225709cf732c0dee266df1fd166f2b802f47",
+    "input_shapes": [
+      [
+        1,
+        2,
+        24,
+        16
+      ],
+      [
+        1,
+        2,
+        24,
+        16
+      ],
+      [
+        1,
+        1,
+        150,
+        24
+      ],
+      [
+        1,
+        2,
+        24,
+        8,
+        16
+      ]
+    ],
+    "input_kind": "fixed synthetic normalized float32 tensors; same values for both",
+    "latency_scope": "model forward including original returned tuple and internal diagnostic forwards; excludes input transfer/preprocessing/loading/recording aggregation",
+    "timing": "host perf_counter with CUDA synchronize each repetition; no torch.compile",
+    "memory": "single compared model resident; CUDA allocated baseline includes model+inputs; incremental peak subtracts this baseline; reserved is allocator/cache dependent",
+    "weights": "random original weights, retained weights copied into clean"
+  },
+  "original_v11": {
+    "trainable_parameters": 157369,
+    "total_parameters": 157369,
+    "parameter_bytes": 629476,
+    "buffer_bytes": 0,
+    "state_dict_serialized_bytes": 654728,
+    "conv_linear_macs": 7201336,
+    "twice_conv_linear_macs_flop_estimate": 14402672,
+    "scope": "Executed Conv2d/Conv3d/Linear only, including repeated calls. Excludes attention einsum, nonlinearities, normalization, pooling, softmax and elementwise arithmetic. NOT total FLOPs.",
+    "peak_gpu_allocated_bytes": 17911808,
+    "incremental_peak_gpu_allocated_bytes": 175104,
+    "gpu_allocated_baseline_bytes": 17736704,
+    "peak_gpu_reserved_bytes": 50331648,
+    "latency_ms_median": 3.43753950073733,
+    "latency_ms_mean": 3.449355799384648,
+    "latency_ms_p95": 3.556234198185848,
+    "latency_two_pass_ms": [
+      3.4628685025381856,
+      3.4122104989364743
+    ],
+    "measurement_passes": [
+      {
+        "trainable_parameters": 157369,
+        "total_parameters": 157369,
+        "parameter_bytes": 629476,
+        "buffer_bytes": 0,
+        "state_dict_serialized_bytes": 654728,
+        "conv_linear_macs": 7201336,
+        "twice_conv_linear_macs_flop_estimate": 14402672,
+        "scope": "Executed Conv2d/Conv3d/Linear only, including repeated calls. Excludes attention einsum, nonlinearities, normalization, pooling, softmax and elementwise arithmetic. NOT total FLOPs.",
+        "peak_gpu_allocated_bytes": 17911808,
+        "incremental_peak_gpu_allocated_bytes": 175104,
+        "gpu_allocated_baseline_bytes": 17736704,
+        "peak_gpu_reserved_bytes": 50331648,
+        "latency_ms_median": 3.4628685025381856,
+        "latency_ms_mean": 3.449355799384648,
+        "latency_ms_p95": 3.556234198185848
+      },
+      {
+        "trainable_parameters": 157369,
+        "total_parameters": 157369,
+        "parameter_bytes": 629476,
+        "buffer_bytes": 0,
+        "state_dict_serialized_bytes": 654728,
+        "conv_linear_macs": 7201336,
+        "twice_conv_linear_macs_flop_estimate": 14402672,
+        "scope": "Executed Conv2d/Conv3d/Linear only, including repeated calls. Excludes attention einsum, nonlinearities, normalization, pooling, softmax and elementwise arithmetic. NOT total FLOPs.",
+        "peak_gpu_allocated_bytes": 17911808,
+        "incremental_peak_gpu_allocated_bytes": 175104,
+        "gpu_allocated_baseline_bytes": 17736704,
+        "peak_gpu_reserved_bytes": 44040192,
+        "latency_ms_median": 3.4122104989364743,
+        "latency_ms_mean": 3.409799130022293,
+        "latency_ms_p95": 3.5252605033747386
+      }
+    ]
+  },
+  "clean_occupancy": {
+    "trainable_parameters": 150001,
+    "total_parameters": 150001,
+    "parameter_bytes": 600004,
+    "buffer_bytes": 0,
+    "state_dict_serialized_bytes": 615961,
+    "conv_linear_macs": 7043456,
+    "twice_conv_linear_macs_flop_estimate": 14086912,
+    "scope": "Executed Conv2d/Conv3d/Linear only, including repeated calls. Excludes attention einsum, nonlinearities, normalization, pooling, softmax and elementwise arithmetic. NOT total FLOPs.",
+    "peak_gpu_allocated_bytes": 17873408,
+    "incremental_peak_gpu_allocated_bytes": 175104,
+    "gpu_allocated_baseline_bytes": 17698304,
+    "peak_gpu_reserved_bytes": 44040192,
+    "latency_ms_median": 1.6840300013427623,
+    "latency_ms_mean": 1.6800280009920243,
+    "latency_ms_p95": 1.72316694734036,
+    "latency_two_pass_ms": [
+      1.6875310029718094,
+      1.6805289997137152
+    ],
+    "measurement_passes": [
+      {
+        "trainable_parameters": 150001,
+        "total_parameters": 150001,
+        "parameter_bytes": 600004,
+        "buffer_bytes": 0,
+        "state_dict_serialized_bytes": 615961,
+        "conv_linear_macs": 7043456,
+        "twice_conv_linear_macs_flop_estimate": 14086912,
+        "scope": "Executed Conv2d/Conv3d/Linear only, including repeated calls. Excludes attention einsum, nonlinearities, normalization, pooling, softmax and elementwise arithmetic. NOT total FLOPs.",
+        "peak_gpu_allocated_bytes": 17873408,
+        "incremental_peak_gpu_allocated_bytes": 175104,
+        "gpu_allocated_baseline_bytes": 17698304,
+        "peak_gpu_reserved_bytes": 44040192,
+        "latency_ms_median": 1.6875310029718094,
+        "latency_ms_mean": 1.6800280009920243,
+        "latency_ms_p95": 1.72316694734036
+      },
+      {
+        "trainable_parameters": 150001,
+        "total_parameters": 150001,
+        "parameter_bytes": 600004,
+        "buffer_bytes": 0,
+        "state_dict_serialized_bytes": 615961,
+        "conv_linear_macs": 7043456,
+        "twice_conv_linear_macs_flop_estimate": 14086912,
+        "scope": "Executed Conv2d/Conv3d/Linear only, including repeated calls. Excludes attention einsum, nonlinearities, normalization, pooling, softmax and elementwise arithmetic. NOT total FLOPs.",
+        "peak_gpu_allocated_bytes": 17873408,
+        "incremental_peak_gpu_allocated_bytes": 175104,
+        "gpu_allocated_baseline_bytes": 17698304,
+        "peak_gpu_reserved_bytes": 44040192,
+        "latency_ms_median": 1.6805289997137152,
+        "latency_ms_mean": 1.6728409593633842,
+        "latency_ms_p95": 1.7215778556419536
+      }
+    ]
+  },
+  "reduction_percent": {
+    "total_parameters": 4.6819894642528075,
+    "trainable_parameters": 4.6819894642528075,
+    "parameter_bytes": 4.6819894642528075,
+    "state_dict_serialized_bytes": 5.921084786354028,
+    "conv_linear_macs": 2.1923709711642396,
+    "latency_ms_median": 51.01059926783245
+  }
+}
